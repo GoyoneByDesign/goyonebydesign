@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.16.12",
-  "build": 233,
+  "version": "1.16.14",
+  "build": 235,
   "timezone": "America/New_York",
-  "preparedAt": "2026-11-01T05:16:48Z",
+  "preparedAt": "2026-11-30T21:36:31Z",
   "channel": "website",
   "changes": [
-    "Keep the verified update target stable while personal work is being saved and a downloaded update is activating.",
-    "Prevent overlapping update checks and installations from replacing the in-progress status; preserve manual update, saved data and automatic-check preferences."
+    "Add a filterable directory of locally supported AI options, configured hosted services and official external plug-in references.",
+    "Keep existing connections and offline runtimes unchanged; the directory requests no permissions and sends no provider data."
   ],
-  "validation": "79 automated Node tests passed, zero failures/skips, including three new update concurrency regressions that fail on build 232 and pass here, plus complete 103-file release integrity. JavaScript syntax checks passed. Browser acceptance was not run because the installed Playwright browser executable is absent; no device or native installer acceptance is claimed."
+  "validation": "Three focused Node tests passed. Browser, native device, provider and deployment acceptance pending."
 }
