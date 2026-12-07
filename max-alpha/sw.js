@@ -3,10 +3,10 @@ import {stageRelease,validateManifest} from './update-manifest.js';
  * Model tensors/config/tokenizers/WASM belong to WebLLM's IndexedDB cache.
  * This worker never caches searches, conversations, uploads or arbitrary pages.
  */
-const VERSION = '2026-11-01.alpha.updatecoordination.1';
-const RELEASE_VERSION = '1.16.12';
-const RELEASE_BUILD = 233;
-const RELEASE_DATE = '2026-11-01T05:16:48Z';
+const VERSION = '2026-11-30.alpha.plugindirectory.1';
+const RELEASE_VERSION = '1.16.14';
+const RELEASE_BUILD = 235;
+const RELEASE_DATE = '2026-11-30T21:36:31Z';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `maxg-pwa:${encodeURIComponent(SCOPE.pathname)}:`;
 const SHELL_CACHE = `${PREFIX}shell:${VERSION}`;
@@ -25,7 +25,7 @@ const SHELL_FILES = [
   './request-understanding.js', './research.js', './research-routing.js', './research-cards.js', './research-cards.css',
   './mobile-viewport.js', './mobile-viewport.css', './IOS-INSTALL.md', './release-version.js', './updates.js', './updates.css', './install.html', './install.css', './install.js',
   './', './index.html', './launch-context.js', './style.css', './app.js', './activity-frame.js', './state.js', './tools.js', './units.js', './weather-card.js', './weather-place.js', './weather-card.css', './gemini.js', './cloudflare-ai.js', './CLOUDFLARE-AI.md', './answer-routing.js', './browser-task.js', './browser-panel.js', './browser-panel.css',
-  './improvement.js', './improvement-ui.js', './improvement.css', './connectors.js', './connectors.css', './unit-data.js', './voice.js', './files.js', './engine.js', './local-ai.js', './extensions.js', './extensions.css', './inference-worker.js',
+  './improvement.js', './improvement-ui.js', './improvement.css', './connectors.js', './connectors.css', './unit-data.js', './voice.js', './files.js', './engine.js', './local-ai.js', './extensions.js', './ai-plugin-directory.js', './extensions.css', './inference-worker.js',
   './device.js', './device-ui.js', './device.css', './country-data.js', './postal-data.js', './locations.js', './locations-ui.js', './locations.css', './companion-interactions.js', './performance.js', './performance-worker.js', './music-composer.js', './song-vocals.js', './assets/song/male-syllables-v1.json', './profile.js', './profile-ui.js', './profile.css', './orbit.js', './orbit.css',
   './speech-text.js', './address-speech.js', './voice-config.js', './neural-voice.js', './voice-worker.js', './voice-studio.js', './voice-studio.css', './assets/goyonebydesign-logo.png',
   './manifest.json', './assets/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
