@@ -138,6 +138,28 @@
     "access": "Owner-private"
   },
   {
+    "id": "max-omega",
+    "name": "MAX-OMEGA",
+    "category": "Restaurant menu workspace",
+    "status": "Owner-private browser app",
+    "icon": "max-omega.svg",
+    "compact": true,
+    "description": "Build restaurant menus, organize items and modifiers, and keep pricing and recipes together.",
+    "features": [
+      "Menus, items & modifiers",
+      "Recipes & ingredient costing",
+      "Menu and price imports"
+    ],
+    "note": "Owner-private browser workspace. Menu, recipe and pricing records are not included in this public gallery.",
+    "web": "/max-omega/",
+    "webLabel": "Open private MAX-OMEGA",
+    "downloads": {},
+    "version": "1.0.0 / build 1",
+    "platforms": "Browser",
+    "access": "Owner-private",
+    "development": false
+  },
+  {
     "id": "commissary",
     "name": "The Commissary",
     "category": "Inventory & operations",

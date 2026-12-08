@@ -1819,6 +1819,32 @@
           ]
         }
       ]
+    },
+    {
+      "id": "max-omega",
+      "name": "MAX-OMEGA",
+      "entries": [
+        {
+          "id": "initial-private-web-release",
+          "version": "1.0.0",
+          "build": 1,
+          "recordedAt": "2026-12-08T13:59:50.787Z",
+          "releasedAt": "2026-12-08T08:59:03-05:00",
+          "status": "Owner-private web release",
+          "channel": "Browser / owner-private Sites workspace",
+          "changes": [
+            "Added a private workspace to manage restaurant menus, items, options and prices.",
+            "Added recipe and ingredient costing tools with menu and price import workflows."
+          ],
+          "validation": "Private Sites publication succeeded. Build and 14 automated tests passed for imports, pricing safeguards, recipe costs, and access/persistence. Authenticated use on a personal device was not verified.",
+          "references": [
+            {
+              "label": "Owner-private MAX-OMEGA (sign-in required)",
+              "url": "https://max-omega.michaelgoyone78.chatgpt.site"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
