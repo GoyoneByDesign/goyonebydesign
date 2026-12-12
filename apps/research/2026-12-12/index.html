@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App research review | December 12, 2026</title>
+<style>body{margin:0;color:#20242a;background:#f5f6f7;font:16px/1.6 system-ui,sans-serif}main{max-width:52rem;margin:2rem auto;padding:clamp(1rem,5vw,3rem);background:#fff}h1,h2{line-height:1.18}a{color:#064b86}small{color:#4b5563}</style>
+<main>
+<p><a href="../../updates/">App update history</a> · <a href="../2026-10-29/">Earlier research</a></p>
+<h1>App research review</h1><p><time datetime="2026-12-12">December 12, 2026</time> · Eastern time</p>
+<p><strong>Research only. No application release, new build, or change to user data.</strong></p>
+<h2>View4Real: keep the current defaults</h2>
+<p>The Japanese <a href="https://www.scitepress.org/Papers/2026/144351/144351.pdf">VISAPP proceedings paper on binocular distortion</a> is a useful lead for asymmetric eye parameters, but access to the full text was incomplete in this review. A <a href="https://doi.org/10.1016/j.array.2025.100654">Chinese near-eye display study</a>, previously reviewed, used a modeled optical system and eye-mimicking cameras. Neither establishes that an ordinary monitor can replace corrective lenses. The <a href="https://arxiv.org/abs/2501.01450">inverse-blur preprint</a> was submitted in 2024 and is not new evidence.</p>
+<p>Before testing a solver change, compare the current implementation with unchanged, enlarged, and sharpened images. Measure worst-eye results, halos, clipping, contrast, and time per frame across viewing distance and pupil assumptions. Keep matched-model simulation separate from real display and human validation.</p>
+<h2>MAX-ALPHA: benchmark locally before adding a GPU runtime</h2>
+<p>PyTorch’s <a href="https://pytorch.org/blog/executorch-webgpu-pytorch-models-on-the-gpu-in-the-browser/">November 10 ExecuTorch report</a> demonstrates browser GPU inference on selected models. Its speed figures are from Chrome on an Apple M1 Pro, not MAX-ALPHA or the supported device fleet. Before adopting anything, check the specific model license, the runtime’s feature and operator coverage, download and memory budgets, offline asset requests, CPU fallback, and recovery when the GPU resets. No model or dependency was added.</p>
+<h2>StockPilot: keep browser storage separate from the ledger</h2>
+<p><a href="https://sqlite.org/wasm/doc/trunk/persistence.md">SQLite’s browser storage documentation</a> distinguishes worker-only storage and different multi-tab locking modes. This is a candidate for a disposable cache, not a reason to migrate the authoritative ledger. First test simultaneous tabs, quota exhaustion, interrupted writes, and recovery from a verified export. No migration, provider connection, or account change was made.</p>
+<h2>Other apps and verification</h2>
+<p>Reviewed the current portal catalog and repository activity, including app work already underway. The reader, PMIX reports, menu imports, staff/customer workflows, signed-package boundaries, and paused or removed apps were left unchanged. No app lint, build, packaging, device checks, or clinical tests ran because no application files were modified.</p>
+</main></html>
