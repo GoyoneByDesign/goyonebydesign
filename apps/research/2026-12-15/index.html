@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>App research review | December 15, 2026</title><style>body{margin:0;background:#f5f6f7;color:#20242a;font:16px/1.6 system-ui,sans-serif}main{max-width:52rem;margin:2rem auto;padding:clamp(1rem,5vw,3rem);background:white}h1,h2{line-height:1.2}a{color:#064b86}</style></head><body><main>
+<p><a href="../../updates/">App update history</a> · <a href="../2026-12-13/">Previous research</a></p>
+<h1>App research review</h1><p><time datetime="2026-12-15">December 15, 2026</time> · Eastern time</p>
+<p><strong>Research only. No app release, build number, or user data changed.</strong></p>
+<h2>View4Real: verify Windows startup separately from image quality</h2>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/runtime/159">Microsoft's WebView2 159 preview notes</a> document a permissions change for app-managed Fixed Version runtimes. That is not proof of an installed-runtime problem here. First identify the distribution mode, then record Windows build, runtime version, install result, and whether the app opens and renders a local document offline. Treat Windows Server packaging as a separate check from Windows 10 or 11 desktop testing. No permission or runtime change is proposed without reproducing a problem.</p>
+<p>The indexed abstract of <a href="https://www.scitepress.org/PublishedPapers/2026/144351/">Binocular Visual Distortion Correction on Display</a> is relevant to differing prescriptions, but the full text was not available in this check. Keep simulations per eye and compare against unchanged, enlarged, and higher-contrast text. No evidence in this review warrants claims of correction on an ordinary display.</p>
+<h2>MAX-ALPHA: make device loss a repeatable test</h2>
+<p>The <a href="https://www.w3.org/TR/2026/CRD-webgpu-20261116/">November WebGPU draft</a> defines device loss separately from ordinary validation errors. For any local GPU path, use a synthetic task and check that a deliberately released test device exits the operation cleanly, with no duplicate result, partial overwrite, or unapproved network fallback. Keep the current behavior until this passes on supported devices.</p>
+<h2>StockPilot: verify exports before treating them as backups</h2>
+<p>Use a synthetic ledger to test whether a committed transaction, a failed transaction, and an imported export produce the expected record counts and totals. <a href="https://storage.spec.whatwg.org/">The Storage Standard</a> does not make a browser cache a backup. Keep export recovery isolated from production data until verified.</p>
+<h2>Verification</h2><p>Reviewed the public app catalog and prior research. No app code, installer, or data was changed. Native desktop, application build, and clinical checks were not run.</p>
+</main></body></html>
