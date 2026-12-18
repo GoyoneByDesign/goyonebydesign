@@ -1,0 +1,1 @@
+document.querySelectorAll("[data-build-time]").forEach(el=>{el.dateTime="2026-12-18T15:35:44.388Z";el.textContent=new Intl.DateTimeFormat("en-US",{dateStyle:"long",timeStyle:"long",timeZone:"America/New_York"}).format(new Date("2026-12-18T15:35:44.388Z"))+" (Eastern)";});

@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "updatedAt": "2026-12-18T15:35:44.388Z",
+  "timezone": "America/New_York",
+  "storage": "IndexedDB in this browser; backup/restore; no cloud synchronization",
+  "validation": {
+    "pureLogicChecks": 17,
+    "browser": "Pending CI"
+  }
+}
