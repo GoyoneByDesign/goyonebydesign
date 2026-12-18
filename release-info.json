@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "version": "1.0.10",
-  "build": 11,
+  "version": "1.0.11",
+  "build": 12,
   "timezone": "America/New_York",
-  "preparedAt": "2026-11-16T16:31:08.374619+00:00",
-  "channel": "website catalog maintenance",
+  "preparedAt": "2026-12-18T15:35:44.388Z",
+  "channel": "website AAA and catering call-log release",
   "changes": [
-    "Synchronized MAX-ZETA 3.83.12/build143 requested report-layout metadata; preserved prior releases and backups."
+    "Added All About Anita's hub and catering message register with PDF/print and browser backup.",
+    "Added homepage AAA navigation and call-log shortcut; preserved all existing applications."
   ],
-  "validation": "Catalog and history integrity checked; runtime releases not replaced."
+  "validation": "17 data-validation checks and 21 Chromium browser checks passed, including create/edit/reload, original timestamps, safe text rendering, individual/bulk PDF pagination, bulk printing, delete/restore, backup merge, desktop/phone layout and blocked-storage handling. No physical printer or shared-cloud test."
 }

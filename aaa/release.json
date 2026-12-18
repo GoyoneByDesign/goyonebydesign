@@ -6,6 +6,6 @@
   "storage": "IndexedDB in this browser; backup/restore; no cloud synchronization",
   "validation": {
     "pureLogicChecks": 17,
-    "browser": "Pending CI"
+    "browser": "21 Chromium checks passed; GitHub Actions run 50328275259"
   }
 }

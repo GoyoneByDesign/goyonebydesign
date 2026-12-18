@@ -32,7 +32,7 @@ try{
  await page.locator('#restoreFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});await page.locator('#confirmYes').click();await page.waitForFunction(()=>document.getElementById('toast').textContent==='Backup merged successfully.');check('Backup restores without duplicates',(await read()).length===2);
  await page.goto('http://127.0.0.1:4179/aaa/');check('Hub contains ten destinations',await page.locator('.app-card').count()===10);
  check('No browser script errors',errors.length===0);
- for(const width of [1440,393]){await page.setViewportSize({width,height:1000});for(const route of ['aaa/','aaa/catering/']){await page.goto('http://127.0.0.1:4179/'+route);check('No horizontal page overflow '+route+' '+width,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}}
+ for(const width of [1440,393]){await page.setViewportSize({width,height:1000});for(const route of ['aaa/','aaa/catering/','']){await page.goto('http://127.0.0.1:4179/'+route);check('No horizontal page overflow '+route+' '+width,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}}
  await context.close();
  const bad=await browser.newContext();await bad.addInitScript(()=>Object.defineProperty(window,'indexedDB',{get(){throw Error('Storage blocked for test');}}));const badPage=await bad.newPage();await badPage.goto('http://127.0.0.1:4179/aaa/catering/');await badPage.waitForSelector('#storageNote.error');check('Unavailable storage disables submissions',await badPage.locator('#submitBtn').isDisabled());await bad.close();
  console.log('AAA_BROWSER_CHECKS_PASSED='+checks);
