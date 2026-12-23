@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "1.16.12",
-  "build": 233,
+  "version": "1.16.13",
+  "build": 234,
   "timezone": "America/New_York",
-  "preparedAt": "2026-11-01T05:16:48Z",
+  "preparedAt": "2026-12-23T12:47:37Z",
   "channel": "website",
   "changes": [
-    "Keep the verified update target stable while personal work is being saved and a downloaded update is activating.",
-    "Prevent overlapping update checks and installations from replacing the in-progress status; preserve manual update, saved data and automatic-check preferences."
+    "Intelligence Toolkit adds four deterministic offline calculators and a current-model reference catalog in Settings \u2192 Extensions.",
+    "Adaptive output routing reserves longer budgets for complex queries; existing local/cloud choice, data and credential protections stay unchanged."
   ],
-  "validation": "79 automated Node tests passed, zero failures/skips, including three new update concurrency regressions that fail on build 232 and pass here, plus complete 103-file release integrity. JavaScript syntax checks passed. Browser acceptance was not run because the installed Playwright browser executable is absent; no device or native installer acceptance is claimed."
+  "validation": "82 automated Node tests passed, zero failures/skips, including three new toolkit regressions and 104-file release integrity. No live provider inference, browser-device, or native installer test."
 }

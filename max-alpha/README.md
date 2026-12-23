@@ -23,3 +23,7 @@ Compared standalone security branch `ec21c0560d90b273517750be1d83626245d1b4e5` w
 ## Development
 
 Use Node.js 22 or later for `npm test`. Serve the folder over localhost for development; use HTTPS for the public installation. `python3 scripts/build-release.py` creates the release manifest from the explicit shipped-file inventory. Publish every manifest-listed file and release.json together at the established app path. Never publish credentials, private runtime data or personal backups. Internal development history is retained separately and is not in the public release inventory.
+
+## December 23, 2026 — Intelligence Toolkit
+
+Open Settings → Extensions for local discount, tip, variance and shift-duration tools and the official model catalog. Routine calculations use no cloud inference. Complex prompts get adaptive output budgets, and source synthesis distinguishes evidence from estimates. The public app retains its existing hosted Cloudflare and local model choices, memory-only support token, and explicit permissions. The direct-provider choices in the separate development repository are not deployed in this public app. No claims of AGI, unlimited free cloud service, actual provider latency, or native installer verification.
