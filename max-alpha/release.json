@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "1.16.13",
-  "build": 234,
+  "version": "1.16.15",
+  "build": 236,
   "min_companion_build": 205,
   "files": [
     {
@@ -56,8 +56,8 @@
     },
     {
       "path": "app.js",
-      "sha256": "d347a95f4a9b84017c323828edd69cbae6213cbb7100188246d1d87d95bef0ad",
-      "bytes": 152359
+      "sha256": "9ee3b501dd38137820feb8bb4a615decdc24fc3c7c7929aa9508a252bb524209",
+      "bytes": 153359
     },
     {
       "path": "assets/goyonebydesign-logo.png",
@@ -206,8 +206,8 @@
     },
     {
       "path": "history.html",
-      "sha256": "046e76a393a8909daf9e6f14706fa5256c217a50f5ffa3a8486db7a71de7c3fb",
-      "bytes": 13840
+      "sha256": "ad86a1ec7d7f23b0c783598af796dd1e320e06a4c54c523a9fb372ee913fa250",
+      "bytes": 14825
     },
     {
       "path": "icons/apple-touch-icon.png",
@@ -336,7 +336,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "78b6801c884a13a2cc4f640cade55810cf4cd633a3a1eb11e206cf61cfa5472d",
+      "sha256": "869fb02f7fb39c7b7307da2bde8f86623839c50b75e11b2096123bc4453f61c7",
       "bytes": 260
     },
     {
@@ -376,12 +376,12 @@
     },
     {
       "path": "release-info.json",
-      "sha256": "f6c224a536c0036e4e933858d7ffce89660b3de44c94a7c78b888552b3474293",
-      "bytes": 683
+      "sha256": "4371856d624f98c208eaea2c4ff5014fdbfce7acb41b9e3d7ac69c120da4b118",
+      "bytes": 698
     },
     {
       "path": "release-version.js",
-      "sha256": "e5a2c261e1a7517c7a94d4d4cc37364be2963a56f99fb711e2c5806247b6cb24",
+      "sha256": "bcbb60183655aa7ff0b9f9bec725f965583ab740408c43af20e3b4275116a9f1",
       "bytes": 209
     },
     {
@@ -446,8 +446,8 @@
     },
     {
       "path": "sw.js",
-      "sha256": "58cd9cc48a648d192937803d28e76595cdfe13fcd42939a8a0a88c47e366b7cc",
-      "bytes": 9445
+      "sha256": "5720f1c9fe342f4e57c1f3098ef328e2a06022ff56dc4fde94f8d06ffeb7960c",
+      "bytes": 9440
     },
     {
       "path": "tools.js",

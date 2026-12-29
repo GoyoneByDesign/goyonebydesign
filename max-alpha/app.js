@@ -1001,19 +1001,43 @@ function bind(){
 async function claimOwnership(){if(!navigator.locks)return true;return new Promise(resolve=>{navigator.locks.request('maxg-personal-owner',{ifAvailable:true},async lock=>{resolve(Boolean(lock));if(lock)await new Promise(release=>releaseOwnership=release);}).catch(()=>resolve(false));});}
 async function prepareOfflineShell(){
   if(desktopMode||!('serviceWorker'in navigator))return;
-  let timer;
-  try{await Promise.race([(async()=>{
-    const registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',type:'module',updateViaCache:'none'});
+  const sw=navigator.serviceWorker;
+  let timer,registration,worker,observe,done=false;
+  let settle;
+  const installed=new Promise(resolve=>settle=resolve);
+  const finish=(error=null)=>{
+    if(done)return;
+    done=true;
+    clearTimeout(timer);
+    if(worker&&observe)worker.removeEventListener('statechange',observe);
+    if(error)toast('Offline caching could not finish: '+(error.message||'The browser could not install the offline cache.'));
+    settle(!error);
+  };
+  // A slow install remains pending; it is not a failure of the online app.
+  timer=setTimeout(()=>{
+    if(!done)toast('Offline support is still preparing. You can keep using MAX-ALPHA online.');
+  },12000);
+  try{
+    registration=await sw.register('./sw.js',{scope:'./',type:'module',updateViaCache:'none'});
     updates.attach(registration);
-    await navigator.serviceWorker.ready;
-  })(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('The offline cache is not ready. Online chat and tools can still run.')),12000);})]);}
-  catch(error){toast('Offline caching could not finish: '+error.message);}finally{clearTimeout(timer);}
+    if(registration.active){finish();return installed;}
+    worker=registration.installing||registration.waiting;
+    if(worker){
+      observe=()=>{
+        if(worker.state==='redundant'&&!registration.active)finish(Error('The browser could not install the offline cache. Reopen online to retry.'));
+        else if(worker.state==='activated'||registration.active)finish();
+      };
+      worker.addEventListener('statechange',observe);observe();
+    }
+    sw.ready.then(()=>finish()).catch(finish);
+  }catch(error){finish(error);}
+  return installed;
 }
 
 async function boot(){shellReady=prepareOfflineShell();if(!await claimOwnership()){$('compatibilityNotice').hidden=false;$('compatibilityNotice').textContent='MAX-ALPHA is already open in another window. Close that window, then reload this one to protect your local data.';return;}try{state=await loadState();}catch(error){storageOK=false;toast('Private mode or storage settings prevented saving. This session still works.');}if(desktopMode)state.settings=desktopDefaults(state.settings);else if(!MODELS.some(m=>m.id===state.settings.model))state.settings.model=DEFAULT_MODEL;if(state.settings.saveChats&&state.chats.length&&!new URLSearchParams(location.search).has('new'))session=structuredClone(state.chats[0]);applySettings();renderChats();renderChat();bind();document.body.dataset.maxgReady='true';
  if(!usingCloud()){const support=desktopMode?await engine.check().catch(error=>({supported:false,reason:error.message})):await checkWebGPU();$('compatibilityNotice').hidden=support.supported;$('compatibilityNotice').textContent=support.reason;}
- await shellReady;
- backgroundUpdateCheck();
+ // Offline staging continues independently; never block interactive startup on downloads.
+ shellReady.then(ready=>{if(ready!==false)backgroundUpdateCheck();}).catch(showError);
  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
  setInterval(()=>{const retainForLearning=!document.hidden&&(state.settings.hourlyLearning||state.jobs.some(job=>job.enabled));if(idleModel.due({ready:engine.ready,busy:Boolean(active||engine.busy||playing||voiceMode||queued||retainForLearning),mode:state.settings.deviceMode,hints:deviceHints()})){idleModel.touch();const epoch=taskEpoch;engine.unload().then(()=>{if(!usingCloud()&&taskEpoch===epoch&&!engine.ready&&!engine.busy)$('modelStatus').textContent=desktopMode?'CPU model released while idle · installed weights kept':'Local AI released while idle · cached downloads kept';}).catch(showError);}},15000);
  setInterval(()=>{if(document.hidden||active||playing||voiceMode||queued||$('messageInput').value.trim()||attachments.length||!engine.ready||state.settings.permissions.internet!=='allow'||!searchAvailable())return;const job=state.jobs.find(j=>j.enabled&&j.nextRun<=Date.now());if(job){runStudy(true,job).catch(()=>{});return;}if(state.settings.hourlyLearning&&state.study.nextRun<=Date.now())runStudy(true).catch(()=>{});},15000);
