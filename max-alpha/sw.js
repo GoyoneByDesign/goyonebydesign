@@ -3,10 +3,10 @@ import {stageRelease,validateManifest} from './update-manifest.js';
  * Model tensors/config/tokenizers/WASM belong to WebLLM's IndexedDB cache.
  * This worker never caches searches, conversations, uploads or arbitrary pages.
  */
-const VERSION = '2026-12-23.alpha.intelligence.234';
-const RELEASE_VERSION = '1.16.13';
-const RELEASE_BUILD = 234;
-const RELEASE_DATE = '2026-12-23T12:47:37Z';
+const VERSION = '2026-12-29.alpha.startup.236';
+const RELEASE_VERSION = '1.16.15';
+const RELEASE_BUILD = 236;
+const RELEASE_DATE = '2026-12-30T13:21:57Z';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `maxg-pwa:${encodeURIComponent(SCOPE.pathname)}:`;
 const SHELL_CACHE = `${PREFIX}shell:${VERSION}`;

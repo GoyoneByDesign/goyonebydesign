@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "version": "1.16.13",
-  "build": 234,
+  "version": "1.16.15",
+  "build": 236,
   "timezone": "America/New_York",
-  "preparedAt": "2026-12-23T12:47:37Z",
+  "preparedAt": "2026-12-30T13:21:57Z",
   "channel": "website",
   "changes": [
-    "Intelligence Toolkit adds four deterministic offline calculators and a current-model reference catalog in Settings \u2192 Extensions.",
-    "Adaptive output routing reserves longer budgets for complex queries; existing local/cloud choice, data and credential protections stay unchanged."
+    "Online startup no longer waits for optional offline-cache installation. Slow installs show a preparation notice while online tools remain usable. Actual registration and installation failures still report an error.",
+    "No changes to shared manifest integrity, cache rollback, permissions, or saved personal data.",
+    "Completed text replies restore Send while speech continues; a follow-up interrupts the previous narration and preserves the queued message/attachments. In-progress generation still shows Stop and retains its existing queue behavior."
   ],
-  "validation": "82 automated Node tests passed, zero failures/skips, including three new toolkit regressions and 104-file release integrity. No live provider inference, browser-device, or native installer test."
+  "validation": "Candidate: 95 Node tests (89 previous, six added voice follow-up regressions), full 104-file release integrity. Browser/native and live AI inference not verified; candidate not deployed."
 }
