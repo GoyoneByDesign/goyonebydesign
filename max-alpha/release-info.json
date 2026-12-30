@@ -3,11 +3,12 @@
   "version": "1.16.15",
   "build": 236,
   "timezone": "America/New_York",
-  "preparedAt": "2026-12-29T13:26:48Z",
+  "preparedAt": "2026-12-30T13:21:57Z",
   "channel": "website",
   "changes": [
     "Online startup no longer waits for optional offline-cache installation. Slow installs show a preparation notice while online tools remain usable. Actual registration and installation failures still report an error.",
-    "No changes to shared manifest integrity, cache rollback, permissions, or saved personal data."
+    "No changes to shared manifest integrity, cache rollback, permissions, or saved personal data.",
+    "Completed text replies restore Send while speech continues; a follow-up interrupts the previous narration and preserves the queued message/attachments. In-progress generation still shows Stop and retains its existing queue behavior."
   ],
-  "validation": "Candidate: 89 Node tests including seven offline startup regressions and full 104-file release integrity. Browser/native and live AI inference not verified; candidate not deployed."
+  "validation": "Candidate: 95 Node tests (89 previous, six added voice follow-up regressions), full 104-file release integrity. Browser/native and live AI inference not verified; candidate not deployed."
 }

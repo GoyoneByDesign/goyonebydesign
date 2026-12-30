@@ -6,7 +6,7 @@ import {stageRelease,validateManifest} from './update-manifest.js';
 const VERSION = '2026-12-29.alpha.startup.236';
 const RELEASE_VERSION = '1.16.15';
 const RELEASE_BUILD = 236;
-const RELEASE_DATE = '2026-12-29T13:26:48Z';
+const RELEASE_DATE = '2026-12-30T13:21:57Z';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `maxg-pwa:${encodeURIComponent(SCOPE.pathname)}:`;
 const SHELL_CACHE = `${PREFIX}shell:${VERSION}`;
