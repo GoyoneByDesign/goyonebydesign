@@ -1056,6 +1056,21 @@
       "name": "StockPilot",
       "entries": [
         {
+          "id": "durable-reserve-review-2026-12-31",
+          "version": "1.0.4-review.13",
+          "build": 16,
+          "recordedAt": "2026-12-31T15:16:11.945Z",
+          "releasedAt": null,
+          "status": "Tested source candidate / not deployed",
+          "channel": "durable reserve ledger review source / not deployed",
+          "changes": [
+            "Added isolated durable local fulfillment-reserve review ledger, with atomic SQLite holds and persistent exact order/route evidence. Enforces $50 reserve ceiling and $10 buffer; unresolved exposure cannot be lost across restart or duplicate order attempts.",
+            "Requires explicit reviewed reconciliation; repeated receipt references cannot release another order. No live supplier, order or payment action is enabled."
+          ],
+          "validation": "14/14 focused Node/SQLite tests passed (8 ledger + 6 prior reserve), syntax checked. No full project, Workers/D1, browser, hosted, security audit or live provider tests.",
+          "references": []
+        },
+        {
           "id": "private-sandbox-sites-preview-2026-10-29",
           "version": "0.1.0-sandbox",
           "build": 1,
