@@ -1059,16 +1059,22 @@
           "id": "durable-reserve-review-2026-12-31",
           "version": "1.0.4-review.13",
           "build": 16,
-          "recordedAt": "2026-12-31T15:16:11.945Z",
+          "recordedAt": "2027-01-01T14:49:29Z",
           "releasedAt": null,
           "status": "Tested source candidate / not deployed",
           "channel": "durable reserve ledger review source / not deployed",
           "changes": [
             "Added isolated durable local fulfillment-reserve review ledger, with atomic SQLite holds and persistent exact order/route evidence. Enforces $50 reserve ceiling and $10 buffer; unresolved exposure cannot be lost across restart or duplicate order attempts.",
-            "Requires explicit reviewed reconciliation; repeated receipt references cannot release another order. No live supplier, order or payment action is enabled."
+            "Requires explicit reviewed reconciliation; repeated receipt references cannot release another order. No live supplier, order or payment action is enabled.",
+            "Matched stateless reserve review to the durable ledger: duplicate reconciliation references cannot release independent order exposures. Distinct reviewed references remain valid."
           ],
-          "validation": "14/14 focused Node/SQLite tests passed (8 ledger + 6 prior reserve), syntax checked. No full project, Workers/D1, browser, hosted, security audit or live provider tests.",
-          "references": []
+          "validation": "16/16 focused Node/SQLite reserve tests passed on Node 24.24.0 (8 ledger + 8 reserve); the duplicate-reference regression failed on the previous source and passes after the fix. JavaScript syntax checks passed. Both changed source blobs verified against private GitHub review branch. No full project, Workers/D1, browser, hosted, security audit or live provider tests for this patch.",
+          "references": [
+            {
+              "label": "Verified Build 16 review source patch (private repository)",
+              "url": "https://github.com/GoyoneByDesign/StockPilot/commit/35dd32c5f8a1db466e4a7decaa81f43ee48d292b"
+            }
+          ]
         },
         {
           "id": "private-sandbox-sites-preview-2026-10-29",
